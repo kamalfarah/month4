@@ -2,22 +2,23 @@ name: multi-step CI
 on: push
 
 jobs:
-  build:
+  job-a:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
-
-      - name: Print current date
-        run: date
-
-      - name: print Python version
-        run: python --version
-      - name: List repository files
+      - name: Identify runner and write file
         run: |
-          echo "files in $(pwd):"
-          ls -la
-          echo "--------------------------"
-          find . -type f -not -path "./.git/*" | head -n 10
-      - name: Print final status
-        run: echo "Build completed successfully!"
+          echo "Job A hostname: $(hostname)"
+          echo "made by job A" > /tmp/proof.txt
+          cat /tmp/proof.txt
+  job-b:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Identify runner and look for file
+        run: |
+          echo "Job B hostname: $(hostname)"
+          if [ -f /tmp/proof.txt ]; then
+          echo "Found: $(cat /tmp/proof.txt)"
+          else
+          echo "FILE NOT FOUND — this is a different runner."
+          fi
+
