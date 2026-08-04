@@ -1,8 +1,23 @@
-name: Hello CI
+name: multi-step CI
 on: push
 
 jobs:
-  hello:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - run: echo 'Hello CI!'
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Print current date
+        run: date
+
+      - name: print Python version
+        run: python --version
+      - name: List repository files
+        run: |
+          echo "files in $(pwd):"
+          ls -la
+          echo "--------------------------"
+          find . -type f -not -path "./.git/*" | head -n 10
+      - name: Print final status
+        run: echo "Build completed successfully!"
