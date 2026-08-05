@@ -1,24 +1,19 @@
-name: multi-step CI
-on: push
-
+name: PR check
+on:
+  pull_request:
+    branches:
+      - main
 jobs:
-  job-a:
+  pr-info:
     runs-on: ubuntu-latest
     steps:
-      - name: Identify runner and write file
+      
+      - uses: actions/checkout@v3
+      - name: show PR metadata
         run: |
-          echo "Job A hostname: $(hostname)"
-          echo "made by job A" > /tmp/proof.txt
-          cat /tmp/proof.txt
-  job-b:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Identify runner and look for file
-        run: |
-          echo "Job B hostname: $(hostname)"
-          if [ -f /tmp/proof.txt ]; then
-          echo "Found: $(cat /tmp/proof.txt)"
-          else
-          echo "FILE NOT FOUND — this is a different runner."
-          fi
-
+          echo "triggered by ${{ github.event_name }}"
+          echo "PR title: ${{ github.event.pull_request.title }}"
+          echo "PR body: ${{ github.event.pull_request.body }}"
+          echo "PR author: ${{ github.event.pull_request.user.login }}"
+          echo "PR number: ${{ github.event.pull_request.number }}"
+          
